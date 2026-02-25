@@ -1,0 +1,337 @@
+/* =============================================
+   Zaploom Loader — Matching Website Theme
+   Primary: #1583e9 | Gray BG: #e7f2fd
+   ============================================= */
+
+/* Global wrapper — controlled by App.jsx */
+.zaploom-loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    transition: opacity 0.5s ease;
+    opacity: 1;
+}
+
+.zaploom-loader-wrapper.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Full-screen overlay */
+.zaploom-loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    background: linear-gradient(135deg, #e7f2fd 0%, #ffffff 50%, #e7f2fd 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+/* Loader container — holds rings & logo */
+.zaploom-loader-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animated rings */
+.zaploom-loader-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.zaploom-ring-1 {
+    width: 140px;
+    height: 140px;
+    border-top-color: #1583e9;
+    border-right-color: #1583e9;
+    animation: zaploom-spin 1.4s cubic-bezier(0.68, -0.15, 0.27, 1.15) infinite;
+}
+
+.zaploom-ring-2 {
+    width: 110px;
+    height: 110px;
+    border-bottom-color: #1583e9;
+    border-left-color: #1583e9;
+    opacity: 0.6;
+    animation: zaploom-spin-reverse 1.8s cubic-bezier(0.68, -0.15, 0.27, 1.15) infinite;
+}
+
+.zaploom-ring-3 {
+    width: 80px;
+    height: 80px;
+    border-top-color: #1583e9;
+    border-left-color: rgba(21, 131, 233, 0.3);
+    animation: zaploom-spin 1s linear infinite;
+}
+
+/* Center logo with pulse */
+.zaploom-loader-logo {
+    position: relative;
+    z-index: 2;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: zaploom-pulse 2s ease-in-out infinite;
+}
+
+.zaploom-loader-logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(21, 131, 233, 0.3));
+}
+
+/* Floating particles around the spinner */
+.zaploom-particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.zaploom-particles span {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #1583e9;
+    opacity: 0;
+    animation: zaploom-particle 3s ease-in-out infinite;
+}
+
+.zaploom-particles span:nth-child(1) {
+    top: -8px;
+    left: 50%;
+    animation-delay: 0s;
+}
+
+.zaploom-particles span:nth-child(2) {
+    top: 20%;
+    right: -8px;
+    animation-delay: 0.5s;
+}
+
+.zaploom-particles span:nth-child(3) {
+    bottom: -8px;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.zaploom-particles span:nth-child(4) {
+    bottom: 20%;
+    left: -8px;
+    animation-delay: 1.5s;
+}
+
+.zaploom-particles span:nth-child(5) {
+    top: 10%;
+    left: -5px;
+    animation-delay: 2s;
+    width: 4px;
+    height: 4px;
+}
+
+.zaploom-particles span:nth-child(6) {
+    bottom: 10%;
+    right: -5px;
+    animation-delay: 2.5s;
+    width: 4px;
+    height: 4px;
+}
+
+/* Loading text with wave animation */
+.zaploom-loader-text {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: "Aileron", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #303030;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.zaploom-loader-text span {
+    display: inline-block;
+    animation: zaploom-wave 1.6s ease-in-out infinite;
+}
+
+.zaploom-loader-text span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.zaploom-loader-text span:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.zaploom-loader-text span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.zaploom-loader-text span:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.zaploom-loader-text span:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.zaploom-loader-text span:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+.zaploom-loader-text span:nth-child(7) {
+    animation-delay: 0.6s;
+}
+
+.zaploom-dots {
+    animation: zaploom-blink 1.4s step-end infinite !important;
+    letter-spacing: 2px;
+}
+
+/* =============================================
+   KEYFRAMES
+   ============================================= */
+
+@keyframes zaploom-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes zaploom-spin-reverse {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes zaploom-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 0.85;
+    }
+}
+
+@keyframes zaploom-particle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(0);
+    }
+
+    20% {
+        opacity: 0.8;
+        transform: scale(1) translateY(-6px);
+    }
+
+    40% {
+        opacity: 0.4;
+        transform: scale(0.6) translateY(-12px);
+    }
+
+    60% {
+        opacity: 0;
+        transform: scale(0) translateY(-20px);
+    }
+}
+
+@keyframes zaploom-wave {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        color: #303030;
+    }
+
+    30% {
+        transform: translateY(-8px);
+        color: #1583e9;
+    }
+}
+
+@keyframes zaploom-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media only screen and (max-width: 767px) {
+    .zaploom-loader-container {
+        width: 100px;
+        height: 100px;
+    }
+
+    .zaploom-ring-1 {
+        width: 100px;
+        height: 100px;
+    }
+
+    .zaploom-ring-2 {
+        width: 78px;
+        height: 78px;
+    }
+
+    .zaploom-ring-3 {
+        width: 56px;
+        height: 56px;
+    }
+
+    .zaploom-loader-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .zaploom-loader-text {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .zaploom-loader-overlay {
+        gap: 28px;
+    }
+}

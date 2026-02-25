@@ -1,0 +1,82 @@
+---
+description: Rename project and branding when user gives new project name + description
+alwaysApply: true
+---
+
+# Project Rename & Branding
+
+## Project structure
+
+- **Backend**: Express + MongoDB. Entry: `index.js`, app: `src/app.js`, routes: `src/routes/` (admin + common), models in `src/models/`, seeders in `src/seeders/`.
+- **Admin**: Next.js app in `admin/`. App router: `admin/app/` (login, dashboard, blogs, testimonials, pages). UI: `admin/components/`, API client: `admin/lib/api-client.ts`, auth: `admin/lib/auth*.ts`.
+
+## When to apply
+
+When the user provides **only** a new **project name** and/or **description**, update all branding consistently across the repo.
+
+## Naming conventions
+
+From project name (e.g. `"My App"`):
+- **slug**: `my-app` (lowercase, spaces → hyphens, no special chars)
+- **db**: `my_app` (underscores)
+- **email**: `admin@my-app.com`, support: `support@my-app.com`
+
+## Files to update
+
+### 1. Root `package.json`
+- `name` → `"<slug>"` (e.g. `my-app`)
+- `description` → use user's description or e.g. `"<Display Name> - Express + MongoDB API with Next.js Admin Panel"`
+- `keywords` → include slug, "backend", "express", "mongodb", "nextjs" as relevant
+
+### 2. `admin/package.json`
+- `name` → `"<slug>-admin"` (e.g. `my-app-admin`)
+
+### 3. `README.md`
+- First heading → `# <Display Name>`
+- First paragraph → user description or brief boilerplate summary
+- Default admin line → `admin@<slug>.com` / `admin123`
+
+### 4. `src/app.js`
+- Root `GET /` response `message` → `"<Display Name> Backend API"`
+
+### 5. `src/config/env.js`
+- Default `MONGODB_URI` → `mongodb://localhost:27017/<db>` (db = slug with underscores)
+
+### 6. `.env.example`
+- `MONGODB_URI` → `mongodb://localhost:27017/<db>`
+- `ADMIN_EMAIL` → `admin@<slug>.com`
+
+### 7. `admin/app/layout.tsx`
+- `metadata.title` → `"<Display Name>"`
+- `metadata.description` → `"<Display Name> Panel"` or user description
+
+### 8. `admin/components/admin-sidebar.tsx`
+- Sidebar logo/title text → `"<Display Name>"` (inside the `Link` to dashboard)
+
+### 9. `admin/components/login-form.tsx`
+- Email input `placeholder` → `"admin@<slug>.com"`
+
+### 10. Seeders
+- **`src/seeders/admin.seeder.js`**: default `ADMIN_EMAIL` → `admin@<slug>.com`
+- **`src/seeders/blog.seeder.js`**:  
+  - default admin email fallback → `admin@<slug>.com`  
+  - first blog title/excerpt/content/metaTitle/metaDescription → replace "Admin Boilerplate" with `<Display Name>`
+- **`src/seeders/testimonial.seeder.js`**: any project-specific text in testimonials → `<Display Name>`
+- **`src/seeders/page.seeder.js`**:  
+  - About/Contact/FAQ content, `metaTitle`, `metaDescription` → `<Display Name>`;  
+  - support email → `support@<slug>.com`
+
+## What to do
+
+1. Derive **slug** and **db** from project name; use **Display Name** as given (or sanitized).
+2. Update **every** file above. Don’t skip seeders or env examples.
+3. Search the repo for the **old** project name (and variants like old slug, old email) and replace any remaining occurrences.
+
+## Example
+
+User says: **"Project name: Acme CMS, description: Content management for Acme."**
+
+- Display Name: `Acme CMS`, slug: `acme-cms`, db: `acme_cms`
+- `package.json` name: `acme-cms`, description: `Content management for Acme.` (or similar)
+- Emails: `admin@acme-cms.com`, `support@acme-cms.com`
+- Sidebar, layout, README, app.js, seeders, `.env.example`, `env.js` → all use "Acme CMS" / `acme-cms` / `acme_cms` / these emails as above.
